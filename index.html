@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<title>2027 SEOUL & KOREA TRIP</title>
+<style>
+:root {
+  --bg: #f7f5ef;
+  --paper: #fffefa;
+  --ink: #35332e;
+  --muted: #89867d;
+  --brown: #947d68;
+  --line: #e9e4da;
+  --sage: #a6aa94;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.container { width: min(1080px, 90%); margin: auto; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247,245,239,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  min-height: 66px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.nav-links { display: flex; gap: 22px; font-size: 13px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--brown); }
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.hero {
+  padding: 65px 0 48px;
+}
+.hero-image {
+  min-height: 440px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(35,32,29,.58), rgba(35,32,29,.05)),
+    url("https://images.unsplash.com/photo-1538485399081-7191377e8241?w=1600") center/cover;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 18px 0;
+}
+.hero p { font-size: 14px; letter-spacing: 2px; }
+.hero-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 25px;
+  border: 1px solid rgba(255,255,255,.8);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.section { padding: 55px 0; }
+.section-heading { margin-bottom: 28px; }
+.section-heading span {
+  color: var(--brown);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin: 5px 0;
+}
+.section-heading p { color: var(--muted); font-size: 13px; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+}
+.info-card {
+  background: var(--paper);
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.info-card .icon { font-size: 23px; }
+.info-card h3 { font-size: 15px; margin: 10px 0 3px; }
+.info-card p { color: var(--muted); font-size: 12px; margin: 0; }
+
+.notice {
+  background: #eeece4;
+  padding: 13px 17px;
+  font-size: 12px;
+  color: #777166;
+  margin-bottom: 24px;
+}
+
+.day-list { display: grid; gap: 13px; }
+.day-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.day-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.day-head strong { font-size: 15px; }
+.day-head small { display: block; color: var(--muted); font-size: 11px; }
+.day-content {
+  display: none;
+  padding: 0 20px 22px;
+  border-top: 1px solid var(--line);
+}
+.day-card.open .day-content { display: block; }
+.day-card.open .arrow { transform: rotate(180deg); }
+.arrow { transition: .2s; color: var(--brown); }
+.timeline { border-left: 1px solid #d9d1c5; margin: 20px 0 0 6px; padding-left: 20px; }
+.timeline-item { position: relative; padding-bottom: 20px; }
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brown);
+  left: -24px;
+  top: 8px;
+}
+.timeline-item b { font-size: 13px; }
+.timeline-item p { margin: 3px 0; color: var(--muted); font-size: 12px; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+.photo-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.photo-info { padding: 16px; }
+.photo-info h3 { margin: 0 0 4px; font-size: 15px; }
+.photo-info p { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+.map-link {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--brown);
+  border-bottom: 1px solid var(--brown);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+.detail-card {
+  padding: 25px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.detail-card h3 { font-size: 16px; margin: 0 0 12px; }
+.detail-card p { font-size: 13px; color: var(--muted); margin: 6px 0; }
+
+.transport-list { display: grid; gap: 12px; }
+.transport-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px;
+  display: flex;
+  gap: 15px;
+}
+.transport-item .icon { font-size: 23px; }
+.transport-item h3 { margin: 0; font-size: 14px; }
+.transport-item p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+footer {
+  margin-top: 40px;
+  padding: 45px 0;
+  text-align: center;
+  background: #eae6dc;
+}
+footer strong { font-family: Georgia,serif; letter-spacing: 3px; }
+footer p { font-size: 11px; color: var(--muted); }
+
+@media(max-width:700px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: var(--bg);
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links.show { display: flex; }
+  .menu-btn { display: block; }
+  .hero { padding: 25px 0 30px; }
+  .hero-image { min-height: 390px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .photo-grid { grid-template-columns: 1fr 1fr; }
+  .photo-card img { height: 140px; }
+  .split-grid { grid-template-columns: 1fr; }
+  .section { padding: 38px 0; }
+}
+@media(max-width:420px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card img { height: 190px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">KOREA JOURNAL.</a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="開啟選單">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview">TRIP INFO</a>
+      <a href="#itinerary">ITINERARY</a>
+      <a href="#places">PLACES</a>
+      <a href="#food">FOOD</a>
+      <a href="#transport">TRANSPORT</a>
+      <a href="#stay">STAY</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero container" id="home">
+  <div class="hero-image">
+    <div>
+      <div class="eyebrow">OUR SPECIAL JOURNEY · 2027</div>
+      <h1>SEOUL &<br>KOREA</h1>
+      <p>一場屬於我們的韓國旅行</p>
+      <a class="hero-btn" href="#itinerary">EXPLORE OUR TRIP　↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="overview">
+  <div class="section-heading">
+    <span>01 — TRIP INFORMATION</span>
+    <h2>旅行資訊</h2>
+    <p>把旅程中的重要資訊，整理在同一個地方。</p>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">✈️</div>
+      <h3>Flight Information</h3>
+      <p>航班資訊｜待填寫</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📅</div>
+      <h3>Travel Date</h3>
+      <p>2027 韓國之旅｜日期待確認</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🧳</div>
+      <h3>Travel Notes</h3>
+      <p>行李、預算及旅行備忘錄</p>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="itinerary">
+  <div class="section-heading">
+    <span>02 — DAILY ITINERARY</span>
+    <h2>每日行程</h2>
+    <p>點擊日期展開當天的行程內容。</p>
+  </div>
+  <div class="notice">※ 目前為示範行程版型，日期及景點尚待填入正式安排。</div>
+  <div class="day-list">
+    <article class="day-card open">
+      <button class="day-head" onclick="toggleDay(this)">
+        <span><strong>DAY 01｜抵達韓國</strong><small>抵達、入住、自由活動</small></span>
+        <span class="arrow">⌄</span>
+      </button>
+      <div class="day-content">
+        <div class="timeline">
+          <div class="timeline-item"><b>上午｜航班抵達</b><p>機場集合、入境及領取行李</p></div>
+          <div class="timeline-item"><b>下午｜前往住宿</b><p>交通方式及入住資訊待安排</p></div>
+          <div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="day-card">
+      <button class="day-head" onclick="toggleDay(this)">
+        <span><strong>DAY 02｜城市探索</strong><small>景點、購物、美食</small></span>
+        <span class="arrow">⌄</span>
+      </button>
+      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>請填入正式景點與時間</p></div></div></div>
+    </article>
+    <article class="day-card">
+      <button class="day-head" onclick="toggleDay(this)">
+        <span><strong>DAY 03｜深度旅行</strong><small>特色景點與在地體驗</small></span>
+        <span class="arrow">⌄</span>
+      </button>
+      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>請填入正式景點與時間</p></div></div></div>
+    </article>
+    <article class="day-card">
+      <button class="day-head" onclick="toggleDay(this)">
+        <span><strong>DAY 04｜回憶收藏</strong><small>最後採買與返程</small></span>
+        <span class="arrow">⌄</span>
+      </button>
+      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>請填入正式景點與時間</p></div></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section container" id="places">
+  <div class="section-heading">
+    <span>03 — PLACES TO VISIT</span>
+    <h2>景點收藏</h2>
+    <p>想去的地方，先收集在這裡。</p>
+  </div>
+  <div class="photo-grid">
+    <article class="photo-card">
+      <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?w=700" alt="韓國城市風景" loading="lazy">
+      <div class="photo-info"><h3>首爾城市風景</h3><p>景點資訊待確認</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Seoul+South+Korea" target="_blank" rel="noopener">OPEN MAP ↗</a></div>
+    </article>
+    <article class="photo-card">
+      <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=700" alt="韓國街道" loading="lazy">
+      <div class="photo-info"><h3>韓國特色街區</h3><p>景點資訊待確認</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Seoul+shopping+street" target="_blank" rel="noopener">OPEN MAP ↗</a></div>
+    </article>
+    <article class="photo-card">
+      <img src="https://images.unsplash.com/photo-1546874177-9e664107314e?w=700" alt="韓國傳統建築" loading="lazy">
+      <div class="photo-info"><h3>韓國傳統文化</h3><p>景點資訊待確認</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Korean+traditional+village" target="_blank" rel="noopener">OPEN MAP ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="section container" id="food">
+  <div class="section-heading">
+    <span>04 — FOOD & CAFE</span>
+    <h2>餐廳與美食</h2>
+    <p>旅行最期待的，就是吃遍在地美食。</p>
+  </div>
+  <div class="split-grid">
+    <div class="detail-card">
+      <h3>🍜 Restaurant List</h3>
+      <p>餐廳名稱：待填寫</p>
+      <p>地址：待填寫</p>
+      <p>預算：待填寫</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=restaurants+in+Seoul" target="_blank" rel="noopener">SEARCH RESTAURANTS ↗</a>
+    </div>
+    <div class="detail-card">
+      <h3>☕ Cafe Collection</h3>
+      <p>咖啡廳名稱：待填寫</p>
+      <p>特色：待填寫</p>
+      <p>想吃的甜點：待填寫</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=cafes+in+Seoul" target="_blank" rel="noopener">SEARCH CAFES ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="transport">
+  <div class="section-heading">
+    <span>05 — TRANSPORTATION</span>
+    <h2>交通資訊</h2>
+    <p>移動方式及交通備忘錄。</p>
+  </div>
+  <div class="transport-list">
+    <div class="transport-item"><div class="icon">🚇</div><div><h3>地鐵 Subway</h3><p>記錄搭乘路線、車站及轉乘資訊。</p></div></div>
+    <div class="transport-item"><div class="icon">🚌</div><div><h3>公車 Bus</h3><p>記錄公車路線及上下車站。</p></div></div>
+    <div class="transport-item"><div class="icon">🚕</div><div><h3>計程車 Taxi</h3><p>記錄目的地韓文地址及預估費用。</p></div></div>
+    <div class="transport-item"><div class="icon">✈️</div><div><h3>機場交通 Airport</h3><p>機場往返住宿的交通方式待確認。</p></div></div>
+  </div>
+</section>
+
+<section class="section container" id="stay">
+  <div class="section-heading">
+    <span>06 — ACCOMMODATION</span>
+    <h2>住宿資訊</h2>
+    <p>飯店、入住時間及地址。</p>
+  </div>
+  <div class="detail-card">
+    <h3>🏨 Hotel Information</h3>
+    <p>住宿名稱：待確認</p>
+    <p>入住日期：待確認</p>
+    <p>退房日期：待確認</p>
+    <p>地址：待填寫</p>
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=hotels+in+Seoul" target="_blank" rel="noopener">HOTEL MAP ↗</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>OUR KOREA JOURNAL</strong>
+  <p>2027 · A JOURNEY TO REMEMBER</p>
+  <p>Made with love ♡</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+function toggleDay(button) {
+  button.closest(".day-card").classList.toggle("open");
+}
+</script>
+</body>
+</html>
