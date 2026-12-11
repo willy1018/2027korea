@@ -683,6 +683,27 @@ footer p { font-size: 11px; color: var(--muted); }
 .conf-img { display:block; width:100%; max-width:760px; margin:0 auto; border-radius:8px; border:1px solid rgba(224,170,99,.4); cursor:zoom-in; }
 .conf-img-caption { text-align:center; color:rgba(255,240,218,.65); font-size:13px; margin:10px 0 0; }
 
+
+/* schedule polish: equal columns, fits one page */
+.conf-schedule { grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; box-sizing:border-box; border-radius:10px; }
+.conf-day { min-width:0; }
+.conf-row { grid-template-columns:52px minmax(0,1fr); }
+.conf-row .conf-event { overflow-wrap:break-word; min-width:0; }
+.conf-spacer { display:flex; align-items:center; justify-content:center; }
+.conf-spacer::after { content:'— 下午開始 —'; font-size:12px; letter-spacing:2px; color:rgba(33,19,7,.45); }
+@media(max-width:760px){
+  .conf-schedule { border-width:2px; }
+  .conf-day-head { padding:9px 7px; align-items:center; text-align:center; }
+  .conf-day-head b { font-size:16px; }
+  .conf-day-head span { font-size:10px; letter-spacing:.5px; }
+  .conf-row { grid-template-columns:33px minmax(0,1fr); border-top-width:1.5px; }
+  .conf-row time { padding:7px 1px; font-size:9px; line-height:1.4; }
+  .conf-row .conf-event { padding:8px 6px; font-size:12px; line-height:1.35; letter-spacing:0; }
+  .conf-row.meal .conf-event { font-size:14.5px; }
+  .conf-row.special .conf-event { font-size:11.5px; }
+  .conf-row.special .conf-event small { font-size:10px; }
+  .conf-spacer::after { font-size:10px; letter-spacing:1px; }
+}
 </style>
 </head>
 
@@ -800,7 +821,7 @@ footer p { font-size: 11px; color: var(--muted); }
       <div class="conf-day-head"><b>DAY 2</b><span>1/27 WED（三）</span></div>
       <div class="conf-row "><time><span>10:00</span><span>-</span><span>12:00</span></time><div class="conf-event">WORSHIP #3</div></div>
       <div class="conf-row meal"><time><span>12:00</span><span>-</span><span>14:00</span></time><div class="conf-event">午餐</div></div>
-      <div class="conf-row special"><time><span>14:00</span><span>-</span><span>16:00</span></time><div class="conf-event">⭐ John Bevere 特別研討會<small>特別提醒｜有參加的人記得出席</small></div></div>
+      <div class="conf-row special"><time><span>14:00</span><span>-</span><span>16:00</span></time><div class="conf-event">⭐ John Bevere 特別研討會<small>有參加的人記得出席</small></div></div>
       <div class="conf-row "><time><span>14:00</span><span>-</span><span>15:30</span></time><div class="conf-event">BIBLE STUDY #2</div></div>
       <div class="conf-row "><time><span>15:30</span><span>-</span><span>17:30</span></time><div class="conf-event">SESSION #1</div></div>
       <div class="conf-row meal"><time><span>17:30</span><span>-</span><span>19:30</span></time><div class="conf-event">晚餐</div></div>
