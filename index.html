@@ -185,6 +185,32 @@ header {
   backdrop-filter: blur(6px);
 }
 .hero-btn:hover { background: rgba(224,170,99,.22); }
+.hero-quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: min(620px, 100%);
+  margin: 26px auto 0;
+  text-align: left;
+}
+.hero-quick a {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,220,170,.42);
+  border-radius: 12px;
+  background: rgba(20,10,5,.46);
+  backdrop-filter: blur(6px);
+  color: #fff3dd;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+.hero-quick a:hover { background: rgba(224,170,99,.24); border-color: rgba(255,220,170,.8); }
+.hero-quick .hq-label { display:block; font-size:12px; letter-spacing:3px; color:#f0c98d; margin-bottom:6px; }
+.hero-quick .hq-main { display:block; font-size:15px; font-weight:600; line-height:1.5; }
+.hero-quick .hq-sub { display:block; font-size:13px; color:rgba(255,240,218,.78); margin-top:3px; line-height:1.5; }
+.hero-quick .hq-map { display:block; font-size:12px; letter-spacing:2px; color:#f3cf9d; margin-top:8px; }
+@media(max-width:640px) { .hero-quick { grid-template-columns: 1fr; width:min(420px,100%); } }
+
 .countdown-wrap { padding: 8px 0 18px; }
 .countdown-card {
   position: relative;
@@ -648,6 +674,20 @@ footer p { font-size: 11px; color: var(--muted); }
       <p class="hero-korean">: 오직 하나님께 영광</p>
       <p class="hero-subtitle">isaiah6tyone</p>
       <p class="hero-date">2027/01/26（二）- 1/28（四）</p>
+      <div class="hero-quick">
+        <a href="https://maps.app.goo.gl/8FNASnB527TFftPYA?g_st=ic" target="_blank" rel="noopener">
+          <span class="hq-label">📍 特會地點</span>
+          <span class="hq-main">Kintex 第二展覽廳第九廳</span>
+          <span class="hq-sub">Soli Deo GLORIA 特會</span>
+          <span class="hq-map">開啟 GOOGLE MAP ↗</span>
+        </a>
+        <a href="https://maps.app.goo.gl/bDKGmR7qKP8cpzzJA?g_st=ic" target="_blank" rel="noopener">
+          <span class="hq-label">🧳 住宿</span>
+          <span class="hq-main">Gloucester Hotel Kintex</span>
+          <span class="hq-sub">1/25 - 1/29</span>
+          <span class="hq-map">開啟 GOOGLE MAP ↗</span>
+        </a>
+      </div>
       <a class="hero-btn" href="#itinerary">探索我們的旅程　↓</a>
     </div>
   </div>
