@@ -4,25 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f5ef">
-<title>2027 SEOUL & KOREA TRIP</title>
+<meta name="theme-color" content="#160d08">
+<title>Soli Deo GLORIA | isaiah6tyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f7f5ef;
-  --paper: #fffefa;
-  --ink: #35332e;
-  --muted: #89867d;
-  --brown: #947d68;
-  --line: #e9e4da;
-  --sage: #a6aa94;
+  --bg: #140c07;
+  --paper: #21150e;
+  --ink: #fff6e8;
+  --muted: #cdb59d;
+  --brown: #e0aa63;
+  --line: rgba(224,170,99,.24);
+  --sage: #d9b98a;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 55% 420px at 0% 0%, rgba(255,122,26,.28), transparent 65%),
+    radial-gradient(ellipse 55% 420px at 100% 0%, rgba(255,122,26,.22), transparent 65%),
+    radial-gradient(ellipse 80% 520px at 50% 180px, rgba(180,105,35,.20), transparent 70%),
+    linear-gradient(#1b1009, #100905 55%, #160d08);
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.7;
 }
 a { color: inherit; text-decoration: none; }
@@ -33,7 +41,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(247,245,239,.94);
+  background: rgba(20,12,7,.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -45,11 +53,13 @@ header {
   gap: 16px;
 }
 .logo {
-  font-family: Georgia, serif;
-  font-size: 19px;
-  letter-spacing: 2px;
-  font-weight: bold;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  white-space: nowrap;
 }
+.logo em { font-style: italic; font-weight: 400; }
 .nav-links { display: flex; gap: 22px; font-size: 13px; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--brown); }
@@ -62,51 +72,120 @@ header {
 }
 
 .hero {
-  padding: 65px 0 48px;
+  padding: 34px 0 42px;
 }
 .hero-image {
-  min-height: 440px;
-  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  min-height: min(760px, 92vh);
+  border-radius: 6px;
+  border: 1px solid rgba(224,170,99,.28);
   background:
-    linear-gradient(90deg, rgba(35,32,29,.58), rgba(35,32,29,.05)),
-    url("https://images.unsplash.com/photo-1538485399081-7191377e8241?w=1600") center/cover;
+    radial-gradient(ellipse 70% 55% at 50% 46%, rgba(255,190,105,.34), rgba(160,82,25,.16) 42%, transparent 72%),
+    radial-gradient(ellipse 42% 70% at 0% 18%, rgba(255,110,20,.55), transparent 68%),
+    radial-gradient(ellipse 42% 70% at 100% 18%, rgba(255,110,20,.45), transparent 68%),
+    radial-gradient(ellipse 90% 45% at 50% 112%, rgba(0,0,0,.88), transparent 70%),
+    linear-gradient(180deg, #2a150a 0%, #160c06 48%, #0d0603 100%);
   display: flex;
   align-items: center;
-  padding: 8%;
-  color: white;
+  justify-content: center;
+  padding: 72px 7%;
+  color: #fff8ec;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 90px rgba(255,120,25,.14);
 }
+.hero-image::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background: repeating-conic-gradient(from 0deg at 50% 48%, rgba(255,214,150,.10) 0deg 2deg, transparent 2deg 11deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, black 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 50% 48%, black 0%, transparent 62%);
+  pointer-events: none;
+}
+.hero-image::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 27%;
+  background:
+    radial-gradient(ellipse 18% 90% at 12% 112%, rgba(0,0,0,.95) 62%, transparent 63%),
+    radial-gradient(ellipse 20% 100% at 34% 118%, rgba(0,0,0,.92) 62%, transparent 63%),
+    radial-gradient(ellipse 22% 100% at 66% 118%, rgba(0,0,0,.92) 62%, transparent 63%),
+    radial-gradient(ellipse 18% 90% at 88% 112%, rgba(0,0,0,.95) 62%, transparent 63%),
+    linear-gradient(transparent, rgba(0,0,0,.72));
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
 .eyebrow {
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   font-size: 11px;
   text-transform: uppercase;
+  color: #f3cf9d;
 }
 .hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(40px, 7vw, 76px);
-  line-height: 1.1;
-  font-weight: 400;
-  margin: 18px 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(58px, 11.5vw, 132px);
+  line-height: .98;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  margin: 26px 0 20px;
+  text-shadow: 0 0 34px rgba(255,176,84,.34), 0 4px 24px rgba(0,0,0,.55);
 }
-.hero p { font-size: 14px; letter-spacing: 2px; }
+.hero h1 em { font-style: italic; font-weight: 400; }
+.hero h1 .gloria {
+  display: block;
+  letter-spacing: .035em;
+  background: linear-gradient(180deg, #fffaf0 18%, #ffe7bd 52%, #d99a55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-korean {
+  margin: 0;
+  font-size: clamp(15px, 2.6vw, 21px);
+  letter-spacing: .16em;
+  color: #ffe9c9;
+}
+.hero-subtitle {
+  margin: 34px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(24px, 4vw, 38px);
+  letter-spacing: .08em;
+  color: #f0bd7d;
+}
+.hero-date {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: rgba(255,240,218,.78);
+}
 .hero-btn {
   display: inline-block;
-  margin-top: 20px;
-  padding: 11px 25px;
-  border: 1px solid rgba(255,255,255,.8);
+  margin-top: 34px;
+  padding: 12px 28px;
+  border: 1px solid rgba(255,220,170,.72);
   font-size: 12px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  color: #fff3dd;
+  background: rgba(30,16,8,.28);
+  backdrop-filter: blur(6px);
 }
+.hero-btn:hover { background: rgba(224,170,99,.22); }
 .countdown-wrap { padding: 8px 0 18px; }
 .countdown-card {
   position: relative;
   overflow: hidden;
   border-radius: 24px;
-  border: 3px solid #d8c9a3;
-  background: #1f4d3a;
+  border: 1px solid rgba(224,170,99,.42);
+  background:
+    radial-gradient(ellipse 65% 70% at 50% 0%, rgba(255,150,55,.28), transparent 68%),
+    linear-gradient(180deg, #2b170c, #170d07);
   color: #fff8e7;
   padding: clamp(42px, 6vw, 64px) clamp(16px, 5vw, 56px) 0;
   text-align: center;
-  box-shadow: 0 14px 34px rgba(53,51,46,.14);
+  box-shadow: 0 20px 50px rgba(0,0,0,.38), inset 0 0 70px rgba(255,130,35,.10);
 }
 .countdown-lights {
   position: absolute;
@@ -134,14 +213,14 @@ header {
 .countdown-title {
   position: relative;
   margin: 0 0 8px;
-  font-family: Georgia, "Noto Serif TC", serif;
+  font-family: "Playfair Display", "Noto Serif TC", Georgia, serif;
   font-size: clamp(25px, 4.6vw, 42px);
   font-weight: 500;
   letter-spacing: .14em;
 }
 .countdown-date {
   margin: 0 0 clamp(28px, 4vw, 42px);
-  color: #d9eadf;
+  color: #e8c99e;
   font-size: clamp(12px, 2vw, 15px);
   letter-spacing: .18em;
 }
@@ -188,10 +267,10 @@ header {
   background: #d9b36c;
   border: 2px solid #8a6a35;
 }
-.countdown-unit:nth-child(1) .countdown-ornament { background: #f7dfaa; }
-.countdown-unit:nth-child(2) .countdown-ornament { background: #f4c7bd; }
-.countdown-unit:nth-child(3) .countdown-ornament { background: #d9ecd2; }
-.countdown-unit:nth-child(4) .countdown-ornament { background: #fff3dc; }
+.countdown-unit:nth-child(1) .countdown-ornament { background: linear-gradient(180deg,#fff3d6,#f3d49a); }
+.countdown-unit:nth-child(2) .countdown-ornament { background: linear-gradient(180deg,#ffe9d9,#efc0a8); }
+.countdown-unit:nth-child(3) .countdown-ornament { background: linear-gradient(180deg,#fff8e8,#ead9b8); }
+.countdown-unit:nth-child(4) .countdown-ornament { background: linear-gradient(180deg,#ffffff,#ffe6bd); }
 .countdown-number {
   font-size: clamp(34px, 7vw, 72px);
   line-height: 1;
@@ -209,9 +288,9 @@ header {
   margin: clamp(34px, 5vw, 52px) calc(clamp(16px, 5vw, 56px) * -1) 0;
   padding: 34px 28px 18px;
   background:
-    radial-gradient(ellipse 70% 90px at 18% 0, #b9d6ce 62%, transparent 63%),
-    radial-gradient(ellipse 75% 100px at 82% 0, #9fc6bd 62%, transparent 63%),
-    linear-gradient(#fff8e7, #fff8e7);
+    radial-gradient(ellipse 70% 90px at 18% 0, rgba(224,170,99,.38) 62%, transparent 63%),
+    radial-gradient(ellipse 75% 100px at 82% 0, rgba(190,110,45,.34) 62%, transparent 63%),
+    linear-gradient(#fff3dd, #f7dfba);
   color: #3d332a;
   display: flex;
   align-items: flex-end;
@@ -242,7 +321,7 @@ header {
   font-size: 11px;
 }
 .section-heading h2 {
-  font-family: Georgia, serif;
+  font-family: "Playfair Display", "Noto Serif TC", Georgia, serif;
   font-size: 32px;
   font-weight: 400;
   margin: 5px 0;
@@ -264,10 +343,10 @@ header {
 .info-card p { color: var(--muted); font-size: 12px; margin: 0; }
 
 .notice {
-  background: #eeece4;
+  background: rgba(224,170,99,.12);
   padding: 13px 17px;
   font-size: 12px;
-  color: #777166;
+  color: #e6c9a3;
   margin-bottom: 24px;
 }
 
@@ -298,7 +377,7 @@ header {
 .day-card.open .day-content { display: block; }
 .day-card.open .arrow { transform: rotate(180deg); }
 .arrow { transition: .2s; color: var(--brown); }
-.timeline { border-left: 1px solid #d9d1c5; margin: 20px 0 0 6px; padding-left: 20px; }
+.timeline { border-left: 1px solid rgba(224,170,99,.34); margin: 20px 0 0 6px; padding-left: 20px; }
 .timeline-item { position: relative; padding-bottom: 20px; }
 .timeline-item:before {
   content: "";
@@ -364,13 +443,16 @@ header {
 .transport-item h3 { margin: 0; font-size: 14px; }
 .transport-item p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
 
+.info-card, .day-card, .photo-card, .detail-card, .transport-item {
+  box-shadow: 0 14px 34px rgba(0,0,0,.22);
+}
 footer {
   margin-top: 40px;
   padding: 45px 0;
   text-align: center;
-  background: #eae6dc;
+  background: linear-gradient(180deg, rgba(60,32,15,.55), #0d0603); border-top: 1px solid var(--line);
 }
-footer strong { font-family: Georgia,serif; letter-spacing: 3px; }
+footer strong { font-family: "Playfair Display", Georgia, serif; letter-spacing: 3px; }
 footer p { font-size: 11px; color: var(--muted); }
 
 @media(max-width:700px) {
@@ -388,8 +470,8 @@ footer p { font-size: 11px; color: var(--muted); }
   }
   .nav-links.show { display: flex; }
   .menu-btn { display: block; }
-  .hero { padding: 25px 0 30px; }
-  .hero-image { min-height: 390px; }
+  .hero { padding: 18px 0 30px; }
+  .hero-image { min-height: 620px; padding: 56px 18px; }
   .info-grid { grid-template-columns: 1fr; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
   .photo-card img { height: 140px; }
@@ -406,7 +488,7 @@ footer p { font-size: 11px; color: var(--muted); }
 <body>
 <header>
   <div class="container nav">
-    <a class="logo" href="#home">KOREA JOURNAL.</a>
+    <a class="logo" href="#home">Soli <em>Deo</em> GLORIA</a>
     <button class="menu-btn" onclick="toggleMenu()" aria-label="開啟選單">☰</button>
     <nav class="nav-links" id="navLinks">
       <a href="#overview">TRIP INFO</a>
@@ -423,10 +505,12 @@ footer p { font-size: 11px; color: var(--muted); }
 <main>
 <section class="hero container" id="home">
   <div class="hero-image">
-    <div>
-      <div class="eyebrow">OUR SPECIAL JOURNEY · 2027</div>
-      <h1>2027<br>ISAIAH6TYONE</h1>
-      <p>Soli Deo GLORIA</p>
+    <div class="hero-content">
+      <div class="eyebrow">OUR SPECIAL JOURNEY · KOREA 2027</div>
+      <h1>Soli <em>Deo</em><span class="gloria">GLORIA</span></h1>
+      <p class="hero-korean">: 오직 하나님께 영광</p>
+      <p class="hero-subtitle">isaiah6tyone</p>
+      <p class="hero-date">2027 . 01 . 25 — 01 . 31</p>
       <a class="hero-btn" href="#itinerary">EXPLORE OUR TRIP　↓</a>
     </div>
   </div>
@@ -444,9 +528,9 @@ footer p { font-size: 11px; color: var(--muted); }
       <div class="countdown-unit"><div class="countdown-ornament"><span class="countdown-number" id="countdownSeconds">--</span><span class="countdown-label">秒</span></div></div>
     </div>
     <div class="countdown-snow" aria-hidden="true">
-      <span>⛄</span>
+      <span>✦</span>
       <span class="snow-message" id="countdownMessage">一起期待出發的那一天 ✈️</span>
-      <span>🦌</span>
+      <span>✦</span>
     </div>
   </div>
 </section>
@@ -624,8 +708,8 @@ footer p { font-size: 11px; color: var(--muted); }
 </main>
 
 <footer>
-  <strong>OUR KOREA JOURNAL</strong>
-  <p>2027 · A JOURNEY TO REMEMBER</p>
+  <strong>Soli Deo GLORIA</strong>
+  <p>isaiah6tyone · KOREA 2027</p>
   <p>Made with love ♡</p>
 </footer>
 
