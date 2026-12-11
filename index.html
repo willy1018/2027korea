@@ -325,6 +325,41 @@ header {
   .countdown-ornament::after { width: 30px; height: 9px; top: -6px; }
   .countdown-snow { margin-left: -12px; margin-right: -12px; padding-left: 16px; padding-right: 16px; }
 }
+
+.weather-wrap { padding: 18px 0 8px; }
+.weather-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 0%, rgba(255,150,55,.24), transparent 65%),
+    linear-gradient(135deg, #2b170c, #170d07);
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.32);
+}
+.weather-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.weather-head h2 { font-family:"Playfair Display","Noto Serif TC",Georgia,serif; font-weight:500; font-size:clamp(26px,4vw,36px); margin:0; }
+.weather-head p { color:var(--muted); margin:4px 0 0; font-size:13px; letter-spacing:1px; }
+.weather-tabs { display:flex; gap:8px; }
+.weather-tab {
+  border:1px solid rgba(224,170,99,.45); background:transparent; color:var(--muted);
+  padding:8px 16px; border-radius:999px; cursor:pointer; font-size:13px;
+}
+.weather-tab.active { background:rgba(224,170,99,.22); color:#fff3dd; }
+.weather-main { display:flex; align-items:center; gap:clamp(18px,5vw,52px); flex-wrap:wrap; margin-top:22px; }
+.weather-icon { font-size:clamp(56px,10vw,88px); line-height:1; }
+.weather-temp { font-family:"Playfair Display",Georgia,serif; font-size:clamp(58px,11vw,96px); line-height:1; }
+.weather-condition { font-size:20px; margin-top:6px; }
+.weather-details { display:grid; grid-template-columns:repeat(2,minmax(130px,1fr)); gap:10px 28px; color:var(--muted); font-size:14px; }
+.weather-details b { color:var(--ink); font-weight:600; }
+.weather-forecast { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:26px; }
+.weather-day { border-top:1px solid var(--line); padding-top:14px; text-align:center; }
+.weather-day .day-label { color:var(--brown); font-size:12px; letter-spacing:2px; }
+.weather-day .day-icon { font-size:30px; margin:6px 0; }
+.weather-day .day-temp { font-size:14px; }
+.weather-day .day-rain { color:var(--muted); font-size:12px; }
+.weather-updated { color:var(--muted); font-size:12px; margin:18px 0 0; }
+@media(max-width:560px){ .weather-forecast{grid-template-columns:repeat(2,1fr);} .weather-details{grid-template-columns:1fr 1fr;} }
+
 .section { padding: 55px 0; }
 .section-heading { margin-bottom: 28px; }
 .section-heading span {
@@ -589,6 +624,37 @@ footer p { font-size: 11px; color: var(--muted); }
   </div>
 </section>
 
+
+<section class="weather-wrap container" aria-label="韓國即時天氣">
+  <div class="weather-card">
+    <div class="weather-head">
+      <div>
+        <h2>韓國即時天氣</h2>
+        <p id="weatherLocation">Kintex · 高陽市（特會／飯店附近）</p>
+      </div>
+      <div class="weather-tabs" role="tablist" aria-label="選擇地點">
+        <button class="weather-tab active" type="button" onclick="loadWeather('kintex', this)">Kintex</button>
+        <button class="weather-tab" type="button" onclick="loadWeather('seoul', this)">首爾</button>
+      </div>
+    </div>
+    <div class="weather-main">
+      <div class="weather-icon" id="weatherIcon">🌤️</div>
+      <div>
+        <div class="weather-temp" id="weatherTemp">--°C</div>
+        <div class="weather-condition" id="weatherCondition">載入天氣中…</div>
+      </div>
+      <div class="weather-details">
+        <div>體感溫度<br><b id="weatherFeels">--</b></div>
+        <div>今日高／低溫<br><b id="weatherHighLow">--</b></div>
+        <div>濕度<br><b id="weatherHumidity">--</b></div>
+        <div>風速<br><b id="weatherWind">--</b></div>
+      </div>
+    </div>
+    <div class="weather-forecast" id="weatherForecast"></div>
+    <p class="weather-updated" id="weatherUpdated">資料來源：Open-Meteo，每 10 分鐘自動更新</p>
+  </div>
+</section>
+
 <section class="section container" id="overview">
   <div class="section-heading">
     <span>01 — TRIP INFORMATION</span>
@@ -831,6 +897,68 @@ function updateCountdown() {
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
+const weatherPlaces = {
+  kintex: { label: "Kintex · 高陽市（特會／飯店附近）", lat: 37.6689, lon: 126.7456 },
+  seoul: { label: "首爾 · Seoul", lat: 37.5665, lon: 126.9780 }
+};
+let currentWeatherPlace = "kintex";
+function weatherInfo(code, isDay) {
+  const map = {
+    0: ["晴朗", isDay ? "☀️" : "🌙"],
+    1: ["大致晴朗", isDay ? "🌤️" : "🌙"],
+    2: ["多雲", "⛅"],
+    3: ["陰天", "☁️"],
+    45: ["有霧", "🌫️"], 48: ["有霧", "🌫️"],
+    51: ["毛毛雨", "🌦️"], 53: ["毛毛雨", "🌦️"], 55: ["毛毛雨", "🌦️"],
+    56: ["凍毛毛雨", "🌦️"], 57: ["凍毛毛雨", "🌦️"],
+    61: ["小雨", "🌧️"], 63: ["下雨", "🌧️"], 65: ["大雨", "🌧️"],
+    66: ["凍雨", "🌧️"], 67: ["凍雨", "🌧️"],
+    71: ["小雪", "🌨️"], 73: ["下雪", "❄️"], 75: ["大雪", "❄️"], 77: ["雪粒", "🌨️"],
+    80: ["陣雨", "🌦️"], 81: ["陣雨", "🌧️"], 82: ["強陣雨", "⛈️"],
+    85: ["陣雪", "🌨️"], 86: ["陣雪", "❄️"],
+    95: ["雷雨", "⛈️"], 96: ["雷雨伴冰雹", "⛈️"], 99: ["雷雨伴冰雹", "⛈️"]
+  };
+  return map[code] || ["天氣資訊", "🌤️"];
+}
+async function loadWeather(place, button) {
+  currentWeatherPlace = place;
+  document.querySelectorAll(".weather-tab").forEach(tab => tab.classList.remove("active"));
+  if (button) button.classList.add("active");
+  else document.querySelector(".weather-tab").classList.add("active");
+  const info = weatherPlaces[place];
+  document.getElementById("weatherLocation").textContent = info.label;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${info.lat}&longitude=${info.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=4`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("weather fetch failed");
+    const data = await response.json();
+    const current = data.current;
+    const [condition, icon] = weatherInfo(current.weather_code, current.is_day);
+    document.getElementById("weatherIcon").textContent = icon;
+    document.getElementById("weatherTemp").textContent = `${Math.round(current.temperature_2m)}°C`;
+    document.getElementById("weatherCondition").textContent = condition;
+    document.getElementById("weatherFeels").textContent = `${Math.round(current.apparent_temperature)}°C`;
+    document.getElementById("weatherHumidity").textContent = `${current.relative_humidity_2m}%`;
+    document.getElementById("weatherWind").textContent = `${Math.round(current.wind_speed_10m)} km/h`;
+    document.getElementById("weatherHighLow").textContent = `${Math.round(data.daily.temperature_2m_max[0])}°C / ${Math.round(data.daily.temperature_2m_min[0])}°C`;
+    const weekdays = ["週日","週一","週二","週三","週四","週五","週六"];
+    document.getElementById("weatherForecast").innerHTML = data.daily.time.map((date, i) => {
+      const d = new Date(date + "T00:00:00+09:00");
+      const label = i === 0 ? "今天" : weekdays[d.getDay()];
+      const [dayCondition, dayIcon] = weatherInfo(data.daily.weather_code[i], 1);
+      const rain = data.daily.precipitation_probability_max[i];
+      return `<div class="weather-day"><div class="day-label">${label} ${date.slice(5).replace("-", "/")}</div><div class="day-icon">${dayIcon}</div><div class="day-temp">${Math.round(data.daily.temperature_2m_min[i])}° - ${Math.round(data.daily.temperature_2m_max[i])}°C</div><div class="day-rain">${dayCondition}${rain == null ? "" : ` · 降雨 ${rain}%`}</div></div>`;
+    }).join("");
+    const updated = current.time.replace("T", " ");
+    document.getElementById("weatherUpdated").textContent = `韓國時間 ${updated} 更新 · 資料來源：Open-Meteo，每 10 分鐘自動更新`;
+  } catch (error) {
+    document.getElementById("weatherCondition").textContent = "暫時無法取得天氣，請稍後重新整理";
+    document.getElementById("weatherUpdated").textContent = "天氣資料載入失敗，請檢查網路後重新整理頁面。";
+  }
+}
+loadWeather("kintex");
+setInterval(() => loadWeather(currentWeatherPlace), 10 * 60 * 1000);
+
 </script>
 </body>
 </html>
