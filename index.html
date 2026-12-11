@@ -704,6 +704,13 @@ footer p { font-size: 11px; color: var(--muted); }
   .conf-row.special .conf-event small { font-size:10px; }
   .conf-spacer::after { font-size:10px; letter-spacing:1px; }
 }
+
+.flight-times { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+.flight-times .airport { white-space:nowrap; }
+@media(max-width:760px){
+  .flight-times { gap:8px; }
+  .flight-times .airport { font-size:12.5px; letter-spacing:.5px; }
+}
 </style>
 </head>
 
