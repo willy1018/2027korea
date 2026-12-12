@@ -116,6 +116,11 @@ header {
   -webkit-mask-image: radial-gradient(circle at 50% 48%, black 0%, transparent 62%);
   mask-image: radial-gradient(circle at 50% 48%, black 0%, transparent 62%);
   pointer-events: none;
+  animation: heroRays 70s linear infinite;
+}
+@keyframes heroRays {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 .hero-image::after {
   content: "";
