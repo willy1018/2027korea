@@ -714,6 +714,10 @@ footer p { font-size: 11px; color: var(--muted); }
 
 .countdown-number { margin-top: clamp(10px, 2vw, 20px); }
 .countdown-label { margin-top: clamp(2px, .6vw, 6px); }
+
+.panel-itinerary { margin-top:36px; }
+.panel-itinerary-title { font-family:"Playfair Display","Noto Serif TC",Georgia,serif; font-size:24px; font-weight:500; margin:0 0 14px; }
+.panel-itinerary .notice { margin-bottom:14px; }
 </style>
 </head>
 
@@ -725,7 +729,6 @@ footer p { font-size: 11px; color: var(--muted); }
     <nav class="nav-links" id="navLinks">
       <a href="#conference">特會資訊</a>
       <a href="#flights">航班資訊</a>
-      <a href="#itinerary">每日行程</a>
       <a href="#stay">住宿資訊</a>
     </nav>
   </div>
@@ -858,8 +861,7 @@ footer p { font-size: 11px; color: var(--muted); }
   <p class="conf-img-caption">點擊圖片可放大查看</p>
 </section>
 
-<section class="section container" id="itinerary">
-  <section class="section container" id="flights">
+<section class="section container" id="flights">
   <div class="section-heading">
     <span>02 — FLIGHT INFORMATION</span>
     <h2>航班資訊</h2>
@@ -900,6 +902,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；其餘自由行程尚待安排。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）- 1/30（六）｜自由行程</strong><small>飯店退房後行程待安排</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>1/29 離開 Gloucester Hotel Kintex，後續住宿與行程待確認。</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/31（日）｜返回高雄</strong><small>韓國 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:50｜韓國出發</b><p>泰瑞航空 TW 651，GMP → KHH，13:05 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-dengwei">
       <h3 class="flight-panel-title">登煒一家</h3>
@@ -925,6 +928,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；其餘自由行程尚待安排。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）- 1/30（六）｜自由行程</strong><small>飯店退房後行程待安排</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>1/29 離開 Gloucester Hotel Kintex，後續住宿與行程待確認。</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/31（日）｜返回高雄</strong><small>韓國 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:50｜韓國出發</b><p>泰瑞航空 TW 651，GMP → KHH，13:05 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-junjia">
       <h3 class="flight-panel-title">峻嘉</h3>
@@ -950,6 +954,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；其餘自由行程尚待安排。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）- 1/30（六）｜自由行程</strong><small>飯店退房後行程待安排</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>1/29 離開 Gloucester Hotel Kintex，後續住宿與行程待確認。</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/31（日）｜返回高雄</strong><small>韓國 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:50｜韓國出發</b><p>泰瑞航空 TW 651，GMP → KHH，13:05 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-wenshi">
       <h3 class="flight-panel-title">文石</h3>
@@ -975,6 +980,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；1/29（五）返回高雄。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）｜返回高雄</strong><small>退房、韓國 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>上午｜飯店退房</b><p>離開 Gloucester Hotel Kintex，前往金浦機場</p></div><div class="timeline-item"><b>10:50｜韓國出發</b><p>泰瑞航空 TW 651，GMP → KHH，13:05 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-achang">
       <h3 class="flight-panel-title">阿昌</h3>
@@ -1000,6 +1006,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；1/29（五）返回高雄。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）｜返回高雄</strong><small>退房、韓國 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>上午｜飯店退房</b><p>離開 Gloucester Hotel Kintex，前往金浦機場</p></div><div class="timeline-item"><b>10:50｜韓國出發</b><p>泰瑞航空 TW 651，GMP → KHH，13:05 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-junxian">
       <h3 class="flight-panel-title">俊憲昕郿</h3>
@@ -1025,6 +1032,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；1/29（五）返回高雄。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）｜返回高雄</strong><small>退房、韓國 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>上午｜飯店退房</b><p>離開 Gloucester Hotel Kintex，前往金浦機場</p></div><div class="timeline-item"><b>10:50｜韓國出發</b><p>泰瑞航空 TW 651，GMP → KHH，13:05 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-enrou">
       <h3 class="flight-panel-title">恩柔一家</h3>
@@ -1050,6 +1058,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div><p class="flight-airline" style="margin:12px 0 0">仁川機場第二航廈出發</p>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；其餘自由行程尚待安排。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 仁川、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>07:05｜高雄出發</b><p>中華航空 CI 164，KHH → ICN，10:55 抵達仁川（第二航廈）</p></div><div class="timeline-item"><b>白天｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29），自由活動</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）- 1/30（六）｜自由行程</strong><small>飯店退房後行程待安排</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>1/29 離開 Gloucester Hotel Kintex，後續住宿與行程待確認。</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/31（日）｜返回高雄</strong><small>仁川 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>12:00｜韓國出發</b><p>中華航空 CI 165，ICN（第二航廈）→ KHH，14:15 抵達高雄</p></div></div></div></article></div></div>
     </div>
     <div class="flight-panel" id="flight-mogu">
       <h3 class="flight-panel-title">蘑菇一家</h3>
@@ -1075,6 +1084,7 @@ footer p { font-size: 11px; color: var(--muted); }
         </div><p class="flight-airline" style="margin:12px 0 0">仁川機場第一航廈出發</p>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；其餘自由行程尚待安排。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 仁川、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>17:00｜高雄出發</b><p>泰瑞航空 TW 672，KHH → ICN，20:45 抵達仁川（第一航廈）</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29），休息</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/29（五）- 1/30（六）｜自由行程</strong><small>飯店退房後行程待安排</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>1/29 離開 Gloucester Hotel Kintex，後續住宿與行程待確認。</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/31（日）｜返回高雄</strong><small>仁川 → 高雄</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>13:25｜韓國出發</b><p>泰瑞航空 TW 671，ICN（第一航廈）→ KHH，15:55 抵達高雄</p></div></div></div></article></div></div>
     </div>
 
     <div class="flight-panel" id="flight-lijie">
@@ -1097,70 +1107,13 @@ footer p { font-size: 11px; color: var(--muted); }
         <p class="flight-airline">回程航班資訊待確認，確認後會再更新在這裡。</p>
       </div>
       </div>
+      <div class="panel-itinerary"><h4 class="panel-itinerary-title">每日行程</h4><div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；1/29 之後的行程與回程航班待更新。</div><div class="day-list"><article class="day-card open"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:05｜高雄出發</b><p>泰瑞航空 TW 652，KHH → GMP，17:55 抵達韓國</p></div><div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div><div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div></article><article class="day-card"><button class="day-head" onclick="toggleDay(this)"><span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span><span class="arrow">⌄</span></button><div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div></article></div></div>
     </div>
-</section>
-  <div class="section-heading">
-    <span>03 — DAILY ITINERARY</span>
-    <h2>每日行程</h2>
-    <p>點擊日期展開當天的行程內容。</p>
-  </div>
-  <div class="notice">※ 1/26-1/28 為 Soli Deo GLORIA 特會；其餘自由行程尚待安排。</div>
-  <div class="day-list">
-    <article class="day-card open">
-      <button class="day-head" onclick="toggleDay(this)">
-        <span><strong>1/25（一）｜抵達韓國</strong><small>高雄 → 韓國、入住飯店</small></span>
-        <span class="arrow">⌄</span>
-      </button>
-      <div class="day-content">
-        <div class="timeline">
-          <div class="timeline-item"><b>14:05｜高雄出發</b><p>KHH → GMP，17:55 抵達韓國</p></div>
-          <div class="timeline-item"><b>晚上｜前往住宿</b><p>入住 Gloucester Hotel Kintex（1/25-1/29）</p></div>
-          <div class="timeline-item"><b>晚上｜自由活動</b><p>晚餐及附近散步</p></div>
-        </div>
-      </div>
-    </article>
-    <article class="day-card">
-      <button class="day-head" onclick="toggleDay(this)">
-        <span><strong>1/26（二）｜特會 DAY 1</strong><small>Kintex 第二展覽廳第九廳</small></span>
-        <span class="arrow">⌄</span>
-      </button>
-      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>14:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #1、BIBLE STUDY #1、晚餐、WORSHIP #2</p></div></div></div>
-    </article>
-    <article class="day-card">
-      <button class="day-head" onclick="toggleDay(this)">
-        <span><strong>1/27（三）｜特會 DAY 2</strong><small>Kintex 第二展覽廳第九廳</small></span>
-        <span class="arrow">⌄</span>
-      </button>
-      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #3、BIBLE STUDY #2、SESSION #1、WORSHIP #4<br>⭐ 14:00-16:00 John Bevere 特別研討會，有參加的人記得出席</p></div></div></div>
-    </article>
-    <article class="day-card">
-      <button class="day-head" onclick="toggleDay(this)">
-        <span><strong>1/28（四）｜特會 DAY 3</strong><small>Kintex 第二展覽廳第九廳</small></span>
-        <span class="arrow">⌄</span>
-      </button>
-      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:00-22:00｜Soli Deo GLORIA</b><p>WORSHIP #5、BIBLE STUDY #3、SESSION #2、THE TABLE、WORSHIP #6</p></div></div></div>
-    </article>
-
-    <article class="day-card">
-      <button class="day-head" onclick="toggleDay(this)">
-        <span><strong>1/29（五）- 1/30（六）｜自由行程</strong><small>飯店退房後行程待安排</small></span>
-        <span class="arrow">⌄</span>
-      </button>
-      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>全天｜行程待安排</b><p>1/29 離開 Gloucester Hotel Kintex，後續住宿與行程待確認。</p></div></div></div>
-    </article>
-    <article class="day-card">
-      <button class="day-head" onclick="toggleDay(this)">
-        <span><strong>1/31（日）｜返回高雄</strong><small>韓國 → 高雄</small></span>
-        <span class="arrow">⌄</span>
-      </button>
-      <div class="day-content"><div class="timeline"><div class="timeline-item"><b>10:50｜韓國出發</b><p>GMP → KHH，13:05 抵達高雄</p></div></div></div>
-    </article>
-  </div>
 </section>
 
 <section class="section container" id="stay">
   <div class="section-heading">
-    <span>04 — ACCOMMODATION</span>
+    <span>03 — ACCOMMODATION</span>
     <h2>住宿資訊</h2>
     <p>1/25-1/29 住宿資訊。</p>
   </div>
