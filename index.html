@@ -638,8 +638,16 @@ footer p { font-size: 11px; color: var(--muted); }
   }
   .nav-links.show { display: flex; }
   .menu-btn { display: block; }
-  .hero { padding: 18px 0 30px; }
-  .hero-image { min-height: 620px; padding: 56px 18px; }
+  .hero { padding: 12px 0 22px; }
+  .hero-image { min-height: 0; padding: 34px 16px 30px; }
+  .hero h1 { font-size: clamp(46px, 13.5vw, 64px); margin: 16px 0 8px; }
+  .hero-subtitle { margin-top: 14px; font-size: 24px; }
+  .hero-date { margin-top: 6px; }
+  .hero-quick { margin-top: 16px; gap: 9px; }
+  .hero-quick a { padding: 10px 14px; }
+  .hero-quick .hq-label { margin-bottom: 3px; }
+  .hero-quick .hq-map { margin-top: 4px; }
+  .hero-btn { margin-top: 16px; padding: 10px 22px; }
   .info-grid { grid-template-columns: 1fr; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
   .photo-card img { height: 140px; }
@@ -767,6 +775,11 @@ footer p { font-size: 11px; color: var(--muted); }
           <span class="hq-main">Gloucester Hotel Kintex</span>
           <span class="hq-sub">1/25 - 1/29</span>
           <span class="hq-map">開啟 GOOGLE MAP ↗</span>
+        </a>
+        <a href="https://youtube.com/playlist?list=PLYt-KHGnSnyc&si=971jKiH5bEQ1qJVi" target="_blank" rel="noopener" style="grid-column:1/-1">
+          <span class="hq-label">🎵 SONGLIST</span>
+          <span class="hq-main">特會歌單 YouTube 播放清單</span>
+          <span class="hq-map">開啟 YOUTUBE ↗</span>
         </a>
       </div>
       <a class="hero-btn" href="#flights">航班資訊&amp;每日行程　↓</a>
