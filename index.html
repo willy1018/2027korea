@@ -250,6 +250,15 @@ header {
 .countdown-lights i:nth-child(2) { left: 24%; top: 18px; }
 .countdown-lights i:nth-child(3) { right: 24%; top: 18px; background: #f6d8a7; }
 .countdown-lights i:nth-child(4) { right: 7%; background: #f0a6a0; }
+@keyframes lightTwinkle {
+  0%, 100% { opacity: .35; filter: brightness(.75); }
+  50% { opacity: 1; filter: brightness(1.45); }
+}
+.countdown-lights i { animation: lightTwinkle 1.6s ease-in-out infinite; }
+.countdown-lights i:nth-child(2) { animation-delay: .4s; }
+.countdown-lights i:nth-child(3) { animation-delay: .8s; }
+.countdown-lights i:nth-child(4) { animation-delay: 1.2s; }
+
 .countdown-title {
   position: relative;
   margin: 0 0 8px;
