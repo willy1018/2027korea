@@ -1,0 +1,17 @@
+{
+  "name": "Soli Deo GLORIA",
+  "short_name": "Soli Deo GLORIA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a0f08",
+  "theme_color": "#1a0f08",
+  "icons": [
+    {
+      "src": "apple-touch-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
